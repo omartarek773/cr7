@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Dashboard</title>
+    <style>
+        body { margin: 0; padding: 30px; font-family: Arial; background: #101827; color: white; }
+        h1, h2 { color: #60a5fa; }
+        .cards { display: flex; gap: 15px; flex-wrap: wrap; margin: 25px 0; }
+        .card { background: #1e293b; padding: 22px; border-radius: 12px; min-width: 180px; }
+        .number { font-size: 30px; font-weight: bold; color: #60a5fa; }
+        table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #334155; }
+        th { color: #93c5fd; }
+        .yes { color: #4ade80; }
+        .no { color: #f87171; }
+    </style>
+</head>
+<body>
+    <h1>Cybersecurity Training Dashboard</h1>
+    <p>Demo submissions overview</p>
+
+    <div class="cards">
+        <div class="card">
+            <p>Total Submissions</p>
+            <div class="number">{{ submissions|length }}</div>
+        </div>
+        <div class="card">
+            <p>Password Field Filled</p>
+            <div class="number">
+                {{ submissions|selectattr("password_entered")|list|length }}
+            </div>
+        </div>
+    </div>
+
+    <h2>Submission Records</h2>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Demo Email</th>
+            <th>Password Entered</th>
+            <th>Password</th>
+            <th>Time</th>
+        </tr>
+        {% for item in submissions %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ item.email }}</td>
+            <td class="{{ 'yes' if item.password_entered else 'no' }}">
+                {{ "Filled" if item.password_entered else "Not filled" }}
+            </td>
+            <td>{{ item.password if item.password_entered else "—" }}</td>
+            <td>{{ item.time }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

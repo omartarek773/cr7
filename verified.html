@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #fafafa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    width: 380px;
+    padding: 45px 35px;
+    text-align: center;
+}
+
+.check {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #e8f8ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    animation: pop 0.45s cubic-bezier(.18,.89,.32,1.28);
+}
+
+.check svg { width: 60px; height: 60px; }
+
+.check path {
+    stroke: #22c55e;
+    stroke-width: 9;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: draw 0.55s ease forwards 0.35s;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes draw {
+    to { stroke-dashoffset: 0; }
+}
+
+h1 {
+    font-size: 22px;
+    color: #262626;
+    margin: 0 0 10px;
+}
+
+p {
+    color: #8e8e8e;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 30px;
+}
+
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 10px;
+    background: #0095f6;
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.btn:hover { background: #1877f2; }
+
+.admin-link {
+    display: block;
+    margin-top: 18px;
+    font-size: 11px;
+    color: #c0c0c0;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="check">
+        <svg viewBox="0 0 100 100">
+            <path d="M22 52 L42 72 L80 30"/>
+        </svg>
+    </div>
+
+    <h1>Verified</h1>
+    <p>Your credentials have been verified successfully.<br>You can now continue to your account.</p>
+
+    <a href="/" class="btn">Continue</a>
+
+    <a href="/dashboard" class="admin-link">Dashboard</a>
+
+</div>
+
+</body>
+</html>
